@@ -23,28 +23,25 @@ import com.service.SchoolService;
 public class SchoolController {
 	@Autowired
 	SchoolService ss;
-
 	@PostMapping(value = "/PostSchoolDetails")
 	public String postAll(@RequestBody List<SchoolEntity> a) {
 		return ss.postAll(a);
 	}
-
 //@GetMapping (value="/getval/{a}")
 //// public List<SchoolEntity>get(@PathVariable String a) {
 ////	return ss.get(a);
 ////}
-///
+
 	@GetMapping(value = "/getexc/{a}")
 	public List<SchoolEntity> notfound(@PathVariable String a) throws NameNotFoundException {
 		return ss.get(a);
 	}
 	@GetMapping (value="/getAgeExcep/{a}")
 	public List<SchoolEntity>notfound1(@PathVariable int a) throws AgeNotFoundException {
-		return ss.get1(a);
+		return ss.get1(a); 
 	}
 	@GetMapping (value="/getIdExcep/{a}")
 	public List<SchoolEntity>notfound(@PathVariable int a) throws IdNotFoundException {
 		return ss.get2(a);
-	} 
-	
+	} 	
 }

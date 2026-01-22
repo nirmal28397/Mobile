@@ -1,4 +1,4 @@
-package com.Exception;
+  package com.Exception;
 
 public class NameNotFoundException extends Exception{
 	public NameNotFoundException(String msg) {

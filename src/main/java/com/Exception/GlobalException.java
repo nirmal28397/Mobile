@@ -1,17 +1,11 @@
-package com.Exception;
-
-
+package com.Exception; 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 @RestControllerAdvice
-public class GlobalExcepiton {
-
-
-	
-
+public class GlobalException {
 	@ExceptionHandler (NameNotFoundException.class) 
 		public ResponseEntity<Object>getmui(NameNotFoundException e) {
 			return new ResponseEntity<Object>(e.getMessage(),HttpStatus.NOT_FOUND);
@@ -25,3 +19,4 @@ public class GlobalExcepiton {
 		 return new ResponseEntity<Object>(a.getMessage(),HttpStatus.NOT_FOUND);
 	}
 }
+ 
